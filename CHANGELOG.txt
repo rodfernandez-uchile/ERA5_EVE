@@ -1,0 +1,107 @@
+ERA5-EVE - CHANGELOG
+====================
+
+v5.1.1 - 2026-12-29
+-------------------
+ - Help tab: new section "Credits and how to cite" (author, licence, APA 7 citation of
+   ERA5-EVE, libraries used). The same citation is in the README files, CITATION.cff and
+   Part 13 of the user guide.
+ - Documentation revised.
+
+v5.1.0 - 2026-12-29
+-------------------
+Added
+ - Colour scaling (4 - Map display settings): percentile cut 2-98 % (default), mean +/- n
+   standard deviations, minimum - maximum, or manual limits. The standard deviation limits
+   never go beyond the data; anomalies and trends stay symmetric around zero. A line under
+   min / max shows the limits, mean, standard deviation and percentage of cells outside the
+   limits. KMZ exports use the same colours and the report records the scaling.
+ - Explanations ("?") for Sampling, Variable and Colour scaling.
+Changed
+ - "Thinning" is now "Sampling".
+ - Panels renamed: "2 - Time domain calculations" and "4 - Map display settings", the latter
+   divided into "Map and basemap settings" and "Data display settings".
+ - Title "Map product" above the map.
+ - Sessions saved with earlier versions can still be loaded.
+ - User guide: new Parts 6.3 (map display settings) and 9.5 (colour scaling).
+
+v5.0.4 - 2026-12-29
+-------------------
+Fixed
+ - Starting the program while another ERA5-EVE was open stopped with "WinError 10048". The
+   next free port is now used and the address is printed in the terminal.
+
+v5.0.3 - 2026-12-29
+-------------------
+Fixed
+ - Zoom and pan are kept when the variable, product, projection or basemap changes. After a
+   change of projection the same area is shown.
+ - Switching the theme (light / dark) or reloading the page no longer discards the data,
+   settings, mask, selected cell and zoom.
+
+v5.0.2 - 2026-12-29
+-------------------
+Fixed
+ - Clicking the map no longer resets the zoom.
+
+v5.0.1 - 2026-12-28
+-------------------
+Fixed
+ - GeoJSON masks and country borders are read without pyogrio, fiona or geopandas. Shapefile
+   and GeoPackage masks still need geopandas and pyogrio; a message explains how to install
+   them if they are missing.
+
+v5.0 - 2026-12-11
+-----------------
+Program renamed ERA5-EVE (Explorer - Visualization - Exporter; formerly ERA5 Explorer) and
+extended from ERA5-Land monthly files for Chile to all ERA5 / ERA5-Land products and any region.
+Reading
+ - Catalogue of 96 ERA5 / ERA5-Land variables (docs/VARIABLE_CATALOGUE.md).
+ - Inspect: lists variables, time step, period, grid, product and memory size before loading.
+ - GRIB 1 and 2, NetCDF (current and legacy CDS formats), CDS zip files and folders of files.
+ - Accumulated variables converted according to the product (hourly, monthly, daily statistics);
+   the convention is shown in the Metadata tab and can be changed.
+ - Partial loading by variable, area, years, sampling or mask, with a memory limit.
+Analysis and map
+ - Any region of the world, including areas that cross the 180-degree meridian.
+ - Projections: Web Mercator, Plate Carree, South / North Polar Stereographic. Country borders
+   (Natural Earth 1:50m) are drawn without internet.
+ - Hydrological year with a selectable first month.
+ - Climatology by calendar day (and hour) instead of day of the year.
+ - Polygon masks from shapefile, GeoJSON, GeoPackage, KML or KMZ, or drawn on the map.
+ - Baseline years limited to the data, with a warning below 30 years.
+Exports and sessions
+ - GeoTIFF cube with one band per bin; compressed NetCDF cube; KMZ longitudes in -180..180.
+ - Sessions (all settings, mask and selected cell) and one log file per run.
+Distribution
+ - MIT License, CITATION.cff, conda environment "era5eve", pip requirements, Windows launcher,
+   illustrated user guide, automated tests.
+
+v4.0 - 2026-12-07
+-----------------
+ - Layout adapts to the size of the window.
+ - One redraw per action; the page could stop updating after loading data.
+ - Reference list (APA 7) in the Help tab, README and user guide.
+
+v3.0 - 2026-12-06
+-----------------
+ - Help tab, notes and explanations of bins, analysis period and baseline.
+ - Baseline climatology computed from the whole record, independent of the analysis period.
+ - Standardised anomalies computed with the baseline mean and standard deviation.
+ - Colour bar always visible.
+
+v2.0 - 2026-12-05
+-----------------
+ - Plots placed under the map; series settings in their own tab.
+ - Map click and Load button corrected.
+
+v1.0 - 2026-12-05
+-----------------
+ - First version: ERA5-Land monthly GRIB files; time bins, climatology, anomalies, trends (OLS,
+   Theil-Sen with Mann-Kendall), series, correlation with ONI; export to GeoTIFF, KMZ, NetCDF,
+   CSV, PNG and a text report.
+
+Known limits
+------------
+ - Trend p-values assume independent bins (no correction for autocorrelation).
+ - The data must fit in memory.

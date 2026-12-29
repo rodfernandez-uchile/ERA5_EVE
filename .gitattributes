@@ -1,0 +1,6 @@
+# Line endings: Git stores text files with LF; Windows batch files need CRLF.
+* text=auto
+*.bat text eol=crlf
+*.docx binary
+*.png binary
+*.geojson -text

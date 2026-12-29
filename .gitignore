@@ -1,0 +1,23 @@
+# ERA5-EVE: keep data, caches and personal files out of Git
+__pycache__/
+*.pyc
+cache/
+logs/*
+!logs/README.txt
+sessions/*
+!sessions/README.txt
+masks/user/*
+!masks/user/README.txt
+outputs/
+exports/
+tests/samples/
+*.grib
+*.grb
+*.grib2
+*.idx
+*.nc
+*.zip
+env/
+.ipynb_checkpoints/
+outputs_ERA5-EVE/
+.vscode/

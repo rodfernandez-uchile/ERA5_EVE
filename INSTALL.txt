@@ -1,0 +1,106 @@
+ERA5-EVE v5.1 - INSTALLATION (Windows 10/11)
+===============================================================================
+You need about 2 GB of free disk space and internet for the installation
+(15-40 minutes, done once). Afterwards ERA5-EVE works offline (only the
+background map tiles need internet).
+
+Use short folder names WITHOUT spaces or accents, for example:
+   C:\ERA5\ERA5_EVE_V5      (the program)
+   C:\ERA5\data             (your downloaded GRIB / NetCDF / zip files)
+
+
+OPTION 1 - READY-TO-RUN COPY (if you have the ERA5-EVE_portable.zip file)
+-------------------------------------------------------------------------------
+1. Right-click the zip -> "Extract all..." -> choose C:\ERA5
+2. Open C:\ERA5\ERA5_EVE_V5 and double-click Start_ERA5-EVE.bat
+   (the first start takes a minute: it prepares the copy for your computer).
+3. Your browser opens ERA5-EVE. Keep the black window open while you work.
+If you move the folder later, extract the zip again.
+
+
+OPTION 2 - INSTALL WITH MINIFORGE
+-------------------------------------------------------------------------------
+Step 1. Install Miniforge (free; conda-forge's Python distribution)
+   - Go to https://conda-forge.org/download/ and download the Windows
+     installer (x86_64).
+   - Run it: "Just Me", keep the default folder
+     (C:\Users\<you>\miniforge3), keep the default options.
+
+Step 2. Create the ERA5-EVE environment
+   - Start menu -> "Miniforge Prompt".
+   - Type (press Enter after each line):
+
+        cd /d C:\ERA5\ERA5_EVE_V5
+        conda env create -f environment.yml
+
+     Wait until it says "done" (10-30 minutes). Answer y if asked.
+   - Check it:
+
+        conda activate era5eve
+        python -c "import cfgrib, xarray, panel, geoviews, geopandas, pyogrio; print('OK')"
+
+     It must print OK.
+
+   IMPORTANT - ERA5-EVE must run in this environment ("era5eve"). Another
+   Python environment may lack some libraries (pyogrio, geopandas,
+   h5netcdf, dask...), and masks, NetCDF or zip files then fail with
+   "No module named ...". To see the environments on the computer:
+
+        conda env list
+
+   To repair or complete the environment:
+
+        conda env update -n era5eve -f environment.yml
+
+Step 3. Start ERA5-EVE
+   - Double-click Start_ERA5-EVE.bat in the program folder, OR drag a data
+     file (e.g. data.grib) onto Start_ERA5-EVE.bat to open it directly.
+   - The browser opens http://localhost:5006/era5eve . Keep the black window
+     open; close it (or press Ctrl+C in it) to stop ERA5-EVE.
+   - Check the first line of the black window: "Using ...\envs\era5eve\python.exe".
+     The folder after "envs\" is the environment in use; it must be era5eve.
+
+From PowerShell or the VS Code terminal ("conda activate" often does not work
+there, and "cd /d" is a cmd command, not PowerShell):
+
+     $py = "$env:USERPROFILE\miniforge3\envs\era5eve\python.exe"
+     cd C:\ERA5\ERA5_EVE_V5
+     & $py ERA5_EVE_V5.py "C:\ERA5\data\data.grib"
+
+
+OPTION 3 - PIP (advanced users with Python 3.11-3.13 from python.org)
+-------------------------------------------------------------------------------
+     python -m venv C:\ERA5\venv
+     C:\ERA5\venv\Scripts\python.exe -m pip install -r requirements.txt
+     C:\ERA5\venv\Scripts\python.exe ERA5_EVE_V5.py
+Option 2 is the recommended and tested route.
+
+
+PROBLEMS?
+-------------------------------------------------------------------------------
+- "No module named 'pyogrio'" (or geopandas, h5netcdf, dask...), or "requires
+  the 'pyogrio' or 'fiona' package": ERA5-EVE is running in another
+  environment, or the environment is incomplete. See "IMPORTANT" in Step 2.
+- "Could not find the era5eve Python": the environment is not in
+  C:\Users\<you>\miniforge3\envs\era5eve. Run "conda env list" in Miniforge
+  Prompt to see where it is, and edit the path list in Start_ERA5-EVE.bat.
+- Port 5006 already in use ("WinError 10048"): another ERA5-EVE
+  window is still open. The program then uses the next free port (5007, ...)
+  and prints the address. Close the old window (or press Ctrl+C in
+  it); the blue bar in the browser shows the version you are looking at. If
+  you cannot find the window, stop it from PowerShell (check first that the
+  first command says "python"):
+    Get-Process -Id (Get-NetTCPConnection -LocalPort 5006 -State Listen).OwningProcess
+    Stop-Process -Id (Get-NetTCPConnection -LocalPort 5006 -State Listen).OwningProcess
+- The page stays blank: press F5. Use Chrome, Edge or Firefox.
+- "Not enough memory" when loading: choose a smaller area, fewer years,
+  Sampling 2-4, or a mask with "crop to mask" ticked.
+- Errors appear in the Log tab and in logs\ERA5-EVE_V5_<date>_<time>.log.
+  Include that file when you report a problem.
+
+DOWNLOADING DATA
+-------------------------------------------------------------------------------
+Create a free account at https://cds.climate.copernicus.eu , accept the
+licence of the data set, choose variables, years, area ("Sub-region
+extraction") and format (GRIB or NetCDF; both work in ERA5-EVE). Downloads
+from the CDS API (cdsapi package, included) are explained in the user guide.

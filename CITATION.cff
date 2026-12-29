@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use ERA5-EVE, please cite it as below, and cite the ERA5 / ERA5-Land data sets you used (see references/REFERENCES_APA7.md)."
+title: "ERA5-EVE: Explorer, Visualization and Exporter for ERA5 and ERA5-Land data"
+version: "5.1.1"
+license: MIT
+date-released: "2026-12-29"
+authors:
+  - family-names: "Fernández"
+    given-names: "Rodrigo"
+    affiliation: "Universidad de Chile"
+repository-code: "https://github.com/rodfernandez-uchile/ERA5_EVE"
+url: "https://github.com/rodfernandez-uchile/ERA5_EVE"
+keywords: [ERA5, ERA5-Land, reanalysis, climate, GRIB, NetCDF, GeoTIFF, Panel]
+references:
+  - type: article
+    authors: [{family-names: Hersbach, given-names: H.}]
+    title: "The ERA5 global reanalysis"
+    journal: "Quarterly Journal of the Royal Meteorological Society"
+    year: 2020
+    doi: 10.1002/qj.3803
+  - type: article
+    authors: [{family-names: Muñoz-Sabater, given-names: J.}]
+    title: "ERA5-Land: a state-of-the-art global reanalysis dataset for land applications"
+    journal: "Earth System Science Data"
+    year: 2021
+    doi: 10.5194/essd-13-4349-2021

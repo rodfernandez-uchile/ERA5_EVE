@@ -10,9 +10,10 @@ from ERA5_EVE_V5_catalogue import VERSION
 # How to cite the program (APA 7). Same details as CITATION.cff, both README files and
 # Part 13 of the user guide: change all of them together.
 REPOSITORY_URL = "https://github.com/rodfernandez-uchile/ERA5_EVE"
+DOI_URL = "https://doi.org/10.5281/zenodo.25768036"          # all versions (always leads to the newest)
+DOI_URL_5_1_1 = "https://doi.org/10.5281/zenodo.25768037"    # version 5.1.1 only
 CITATION = ("Fernández, R. (2026). *ERA5-EVE: Explorer, Visualization and Exporter for ERA5 and ERA5-Land "
-            f"data* (Version {VERSION}) [Computer software]."
-            + (f" <{REPOSITORY_URL}>" if REPOSITORY_URL else ""))
+            f"data* (Version {VERSION}) [Computer software]. Zenodo. <{DOI_URL}>")
 CREDITS = (
     "**Author:** Rodrigo Fernández, Universidad de Chile. © 2026, MIT License: free to use, change and share, "
     "keeping the copyright notice (see the file `LICENSE`)."
@@ -20,6 +21,8 @@ CREDITS = (
 CITE_TEXT = (
     "If you use ERA5-EVE in a thesis, report or paper, please cite the program:\n\n"
     "> " + CITATION + "\n\n"
+    f"This DOI covers all versions and leads to the newest one. To point to version 5.1.1 exactly, use "
+    f"<{DOI_URL_5_1_1}>. Source code: <{REPOSITORY_URL}>.\n\n"
     "Cite also the **data set** you downloaded and the ERA5 (Hersbach et al., 2020) or ERA5-Land "
     "(Muñoz-Sabater et al., 2021) paper; the full entries are in the reference list below."
 )

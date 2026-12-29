@@ -144,8 +144,11 @@ or data it contains."* Cite the data set you downloaded and the papers
 Full list: [`references/REFERENCES_APA7.md`](references/REFERENCES_APA7.md).
 **To cite ERA5-EVE itself** (details in [`CITATION.cff`](CITATION.cff)):
 
-> Fernández, R. (2026). *ERA5-EVE: Explorer, Visualization and Exporter for ERA5 and ERA5-Land data* (Version 5.1.1) [Computer software].
-> <https://github.com/rodfernandez-uchile/ERA5_EVE>
+> Fernández, R. (2026). *ERA5-EVE: Explorer, Visualization and Exporter for ERA5 and ERA5-Land data* (Version 5.1.1) [Computer software]. Zenodo. <https://doi.org/10.5281/zenodo.25768036>
+
+This DOI covers all versions and leads to the newest one. To point to version
+5.1.1 exactly, use <https://doi.org/10.5281/zenodo.25768037>. Source code:
+<https://github.com/rodfernandez-uchile/ERA5_EVE>.
 
 ## Licence of the code
 

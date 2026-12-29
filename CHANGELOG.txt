@@ -7,6 +7,7 @@ v5.1.1 - 2026-12-29
    ERA5-EVE, libraries used). The same citation is in the README files, CITATION.cff and
    Part 13 of the user guide.
  - Documentation revised.
+ - Zenodo DOI added to the citation (after the release; the program itself is unchanged).
 
 v5.1.0 - 2026-12-29
 -------------------

@@ -8,6 +8,14 @@ authors:
   - family-names: "Fernández"
     given-names: "Rodrigo"
     affiliation: "Universidad de Chile"
+doi: 10.5281/zenodo.25768036
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25768036
+    description: "All versions (leads to the newest one)"
+  - type: doi
+    value: 10.5281/zenodo.25768037
+    description: "Version 5.1.1"
 repository-code: "https://github.com/rodfernandez-uchile/ERA5_EVE"
 url: "https://github.com/rodfernandez-uchile/ERA5_EVE"
 keywords: [ERA5, ERA5-Land, reanalysis, climate, GRIB, NetCDF, GeoTIFF, Panel]
